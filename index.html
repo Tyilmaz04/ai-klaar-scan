@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="nl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AI-Klaar Scan</title>
+<meta name="claude:search" content="Een korte online zelfscan voor kantoren in de zakelijke dienstverlening die meet hoe klaar een organisatie is voor generatieve AI. De bezoeker beantwoordt meerkeuzevragen met niveaus over strategie, data, kennis, cultuur, governance en ecosysteem, en krijgt een score, een positie in een 2x2-matrix van readiness tegenover urgentie, adviezen per fase en een eerste toepassing voor het type kantoor. Rustige zakelijke vormgeving in diepblauw met zacht oranje. Ook wel AI readiness assessment, quickscan of volwassenheidsscan.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0b1726);--ink:light-dark(#10223a,#e8f1fa);--mut:light-dark(#4a5d75,#9fb3c8);--band:light-dark(#23465e,#142c40);--bink:light-dark(#f3f7fa,#e8f1fa);--sky:light-dark(#3a7ca5,#6fb0d6);--org:#e8895a;--pan:light-dark(#eef4f8,#12233a);--soft:light-dark(#f6f9fb,#0f1e31);--line:light-dark(#d3e1ea,#24405f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Outfit,Inter,system-ui,sans-serif;font-weight:600;line-height:1.05;margin:0}
+button,textarea{font:inherit;color:inherit}button{cursor:pointer}
+:focus-visible{outline:3px solid var(--org);outline-offset:2px}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+.btn{background:var(--org);color:#10223a;border:0;border-radius:10px;padding:14px 22px;min-height:48px;font-weight:600}
+.ghost{background:transparent;border:2px solid var(--line);border-radius:10px;padding:10px 16px;min-height:44px;font-weight:500}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+
+<style>
+.hero{background:var(--band);color:var(--bink)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:40px;align-items:center;padding-block:56px}
+.hero h1{font-size:clamp(36px,6vw,52px)}
+.hero .sub{font-size:18px;max-width:34em;margin:14px 0 20px}
+.facts{display:flex;flex-wrap:wrap;gap:8px 18px;margin:0 0 24px;padding:0;list-style:none;font-weight:500}
+.note{font-size:14px;margin-top:16px;max-width:36em;opacity:.9}
+.mx{width:100%;max-width:420px;justify-self:center}
+@media(max-width:760px){.hero .wrap{grid-template-columns:1fr;padding-block:36px;gap:24px}.mx{max-width:300px}}
+</style>
+<header class="hero" id="intro"><div class="wrap">
+ <div>
+  <h1>AI-Klaar Scan</h1>
+  <p class="sub">Voor de zakelijke dienstverlening. Ontdek hoe klaar jouw kantoor is voor generatieve AI, hoe urgent het is, en welke stappen nu het meest opleveren.</p>
+  <ul class="facts"><li>17 vragen + 3 korte feedbackvragen</li><li>Ongeveer 6 minuten</li><li>Anoniem</li></ul>
+  <button class="btn" id="start">Start de scan</button>
+  <p class="note">Bedoeld voor eigenaar of directie. Er wordt geen naam of bedrijfsnaam gevraagd. Je antwoorden blijven in je browser, tenzij je ze aan het eind zelf deelt.</p>
+ </div>
+ <svg class="mx" id="heroMx" viewBox="0 0 340 340" role="img" aria-label="Matrix van readiness tegenover urgentie met vier profielen"></svg>
+</div>
+<div class="about"><div class="wrap">
+ <div><strong>Wie maakte dit?</strong>Tamer Yilmaz, masterstudent strategie en consultancy, sinds 2024 werkstudent in data en AI (data-analyse, Power BI). <a href="https://www.linkedin.com/in/tamer-yilmaz-4171642b7" target="_blank" rel="noopener">Bekijk LinkedIn</a></div>
+ <div><strong>Waarop is het gebaseerd?</strong>Op wetenschappelijk onderzoek naar AI-readiness en AI-adoptie in het mkb, vertaald naar concrete niveaus.</div>
+ <div><strong>Wat krijg je?</strong>Je profiel, een score per onderdeel, drie adviezen en een eerste toepassing voor jouw type kantoor.</div>
+</div></div></header>
+<style>
+.about{background:light-dark(#1b394f,#0f2234);color:var(--bink);font-size:15px}
+.about .wrap{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;padding-block:22px}
+.about strong{display:block;font-family:Outfit,Inter,sans-serif;font-size:16px;margin-bottom:4px}
+.about a{color:#ffd2b8;font-weight:500}
+@media(max-width:760px){.about .wrap{grid-template-columns:1fr;gap:14px}}
+</style>
+
+<style>
+#quiz{background:var(--pan);padding-block:40px 72px;min-height:80vh}
+#quiz .wrap{display:grid;grid-template-columns:minmax(0,230px) minmax(0,1fr);gap:36px;align-items:start}
+.steps{list-style:none;margin:0;padding:0;display:grid;gap:4px;position:sticky;top:24px}
+.steps li{display:flex;gap:10px;align-items:center;padding:7px 10px;border-radius:8px;color:var(--mut);font-size:15px}
+.steps li::before{content:"";flex:none;width:12px;height:12px;border-radius:50%;border:2px solid var(--line);background:var(--bg)}
+.steps li.done::before{background:var(--sky);border-color:var(--sky)}
+.steps li.now{background:var(--bg);color:var(--ink);font-weight:600}
+.steps li.now::before{background:var(--org);border-color:var(--org)}
+.card{background:var(--bg);border-radius:18px;padding:32px clamp(20px,4vw,40px);box-shadow:0 1px 2px rgb(16 34 58/.06),0 8px 28px rgb(16 34 58/.07)}
+.bar{height:6px;background:var(--pan);border-radius:6px;overflow:hidden;margin-bottom:18px}
+.bar i{display:block;height:100%;background:var(--sky);transition:width .3s}
+.meta{display:flex;justify-content:space-between;gap:12px;font-size:14px;margin-bottom:6px}
+.meta b{color:var(--sky);font-weight:600}.meta span{color:var(--mut)}
+.why{color:var(--mut);margin:0 0 20px;font-size:15px}
+.card h2{font-size:clamp(23px,3.4vw,30px);line-height:1.2;margin-bottom:8px}
+.hint{color:var(--mut);font-size:14px;margin:0 0 18px}
+.opts{display:grid;gap:10px}
+.opt{display:flex;gap:14px;align-items:center;text-align:start;background:var(--soft);border:2px solid var(--line);border-radius:12px;padding:13px 16px;min-height:56px;width:100%;transition:border-color .15s,background .15s}
+.opt:hover{border-color:var(--sky)}
+.opt[aria-pressed=true]{border-color:var(--sky);background:light-dark(#e3eef6,#173556)}
+.opt b{flex:none;display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--pan);color:var(--sky);font-weight:600;font-size:14px}
+.opt[aria-pressed=true] b{background:var(--sky);color:#fff}
+.opt.nk{background:transparent;border-style:dashed;color:var(--mut);min-height:48px}
+.nav{display:flex;justify-content:space-between;gap:12px;margin-top:24px}
+@media(max-width:760px){#quiz .wrap{grid-template-columns:1fr}.steps{display:none}}
+</style>
+<main id="quiz" hidden><div class="wrap">
+ <ol class="steps" id="steps"></ol>
+ <div class="card">
+  <div class="bar"><i id="prog" style="width:0"></i></div>
+  <div class="meta"><b id="blk"></b><span id="cnt"></span></div>
+  <p class="why" id="why"></p>
+  <h2 id="qtext"></h2>
+  <p class="hint" id="hint"></p>
+  <div class="opts" id="opts"></div>
+  <div class="nav"><button class="ghost" id="back">Vorige</button><button class="ghost" id="skip" hidden>Volgende</button></div>
+ </div>
+</div></main>
+
+<style>
+#result{padding-block:0 64px}
+.rhead{background:var(--band);color:var(--bink)}
+.rhead .wrap{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:32px;align-items:center;padding-block:44px}
+.rhead h2{font-size:clamp(32px,5vw,48px)}
+.rhead .lead{font-size:18px;margin:12px 0 22px;max-width:32em}
+.kpis{display:flex;flex-wrap:wrap;gap:28px}
+.kpi span{display:block;font-size:14px;font-weight:500}
+.kpi strong{font:600 44px/1 Outfit,Inter,sans-serif}
+@media(max-width:760px){.rhead .wrap{grid-template-columns:1fr}}
+.sec{padding-top:40px}
+.sec h3{font-size:26px;margin-bottom:16px}
+.rows{display:grid;gap:12px;max-width:760px}
+.row{display:grid;grid-template-columns:minmax(0,11em) minmax(0,1fr) 3.5em;gap:12px;align-items:center}
+.track{height:14px;background:var(--pan);border-radius:8px;overflow:hidden}
+.track i{display:block;height:100%;background:var(--sky);border-radius:8px}
+.row.low .track i{background:var(--org)}
+.row em{font-style:normal;font-weight:600;text-align:end}
+.small{color:var(--mut);font-size:14px;max-width:46em;margin-top:12px}
+@media(max-width:520px){.row{grid-template-columns:minmax(0,1fr) 3.5em}.row .track{grid-column:1/-1;order:3}}
+.start{background:var(--band);color:var(--bink);border-radius:14px;padding:22px 24px;max-width:760px}
+.start strong{display:block;font:600 20px/1.2 Outfit,Inter,sans-serif;margin-bottom:6px}
+.adv{display:grid;gap:14px;max-width:760px;counter-reset:a;padding:0;list-style:none;margin:0}
+.adv li{background:var(--pan);border-radius:12px;padding:18px 20px 18px 64px;position:relative}
+.adv li::before{counter-increment:a;content:counter(a);position:absolute;left:18px;top:16px;width:32px;height:32px;border-radius:50%;background:var(--org);color:#10223a;display:grid;place-items:center;font-weight:600}
+.adv strong{display:block;font-family:Outfit,Inter,sans-serif;font-size:19px;margin-bottom:4px}
+.fb{display:grid;gap:22px;max-width:720px}
+.fb fieldset{border:0;padding:0;margin:0}
+.fb legend{font-weight:600;margin-bottom:10px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips button{background:var(--pan);border:2px solid transparent;border-radius:999px;padding:8px 16px;min-height:44px}
+.chips button[aria-pressed=true]{border-color:var(--sky)}
+textarea{width:100%;min-height:96px;font-size:16px;background:var(--pan);border:2px solid var(--line);border-radius:12px;padding:12px}
+#code{width:100%;min-height:110px;font:14px/1.5 ui-monospace,monospace}
+.acts{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+#copied{color:var(--sky);font-weight:500}
+label.ok{display:flex;gap:12px;align-items:flex-start;max-width:44em;margin:8px 0 14px;font-weight:500}
+label.ok input{width:22px;height:22px;flex:none;margin-top:2px;accent-color:var(--sky)}
+.btn[disabled],.btn[aria-disabled=true]{opacity:.45;pointer-events:none}a.btn{text-decoration:none;display:inline-flex;align-items:center}
+footer{border-top:1px solid var(--line);color:var(--mut);font-size:14px;padding-block:24px 40px;margin-top:56px}
+</style>
+<section id="result" hidden>
+ <div class="rhead"><div class="wrap">
+  <div><h2 id="rprof"></h2><p class="lead" id="rlead"></p>
+   <div class="kpis"><div class="kpi"><span>Readiness</span><strong id="kR"></strong></div><div class="kpi"><span>Urgentie</span><strong id="kU"></strong></div></div></div>
+  <svg class="mx" id="resMx" viewBox="0 0 340 340" role="img" aria-label="Jouw positie in de matrix"></svg>
+ </div></div>
+ <div class="wrap">
+  <div class="sec"><h3>Score per onderdeel</h3><div class="rows" id="rows"></div>
+   <p class="small">Elk onderdeel is gemeten met twee vragen. Zie de scores daarom als indicatie, niet als exacte meting.</p></div>
+  <div class="sec"><div class="start" id="startbox"></div></div>
+  <div class="sec"><h3>Jouw drie belangrijkste stappen</h3><ol class="adv" id="adv"></ol></div>
+  <div class="sec"><h3>Even je mening (helpt de scan verbeteren)</h3>
+   <div class="fb">
+    <fieldset><legend>Herken je jezelf in het resultaat en de adviezen?</legend><div class="chips" data-fb="f1"><button type="button">Ja</button><button type="button">Deels</button><button type="button">Nee</button></div></fieldset>
+    <fieldset><legend>Hoe waarschijnlijk is het dat je een van de adviezen oppakt? (1 = zeker niet, 5 = zeker wel)</legend><div class="chips" data-fb="f2"><button type="button">1</button><button type="button">2</button><button type="button">3</button><button type="button">4</button><button type="button">5</button></div></fieldset>
+    <label><span style="display:block;font-weight:600;margin-bottom:10px">Was er een vraag onduidelijk, of mis je iets? (optioneel, zonder namen)</span><textarea id="f3" maxlength="500"></textarea></label>
+   </div></div>
+  <div class="sec"><h3>Resultaat delen</h3>
+   <p style="max-width:40em">Deze code bevat alleen je antwoordniveaus en feedback, geen naam of bedrijfsnaam.</p>
+   <p class="small" style="margin-top:0">Waarom Google Formulieren? Deze pagina kan zelf geen gegevens versturen. De knop opent daarom een Google-formulier met de code alvast ingevuld. Je ziet precies wat er wordt verstuurd, en er gaat pas iets weg als je daar zelf op <em>Verzenden</em> klikt. Alleen de maker van de scan ziet de inzendingen. Liever niet via Google? Kopieer dan de code en stuur hem zelf.</p>
+   <label class="ok"><input type="checkbox" id="consent"> <span>Ik ga akkoord dat mijn anonieme antwoorden worden gebruikt om deze scan te verbeteren en voor een onderzoeksnotitie van de maker.</span></label>
+   <textarea id="code" readonly></textarea>
+   <div class="acts" style="margin-top:12px"><a class="btn" id="send" hidden target="_blank" rel="noopener" aria-disabled="true">Verstuur naar de maker</a><button class="btn" id="copy" disabled>Kopieer code</button><button class="ghost" id="again">Opnieuw beginnen</button><span id="copied" aria-live="polite"></span></div>
+  </div>
+ </div>
+</section>
+
+<footer><div class="wrap">AI-Klaar Scan · ontwikkeld door Tamer Yilmaz. Persoonlijk portfolioproject, geen product van of namens een onderwijsinstelling. Resultaten zijn indicatief en geen professioneel advies. Gebaseerd op onderzoek naar AI-readiness en -adoptie in het mkb (o.a. het TOE-model en Jöhnk et al., 2021).</div></footer>
+
+<script>
+{
+const B={s:'Strategie en leiderschap',d:'Data en digitale basis',k:'Kennis en vaardigheden',c:'Cultuur en verandering',g:'Governance en ethiek',e:'Ecosysteem en tools'};
+const STEP={ctx:['Jullie kantoor','Zo stemmen we de adviezen af op jullie situatie.'],f:['Waar staan jullie nu?','Dit bepaalt welke adviezen bij jullie fase passen.'],
+s:[B.s,'Zonder richting blijft AI hangen in losse experimenten.'],d:[B.d,'AI is zo goed als de informatie waarmee het werkt.'],k:[B.k,'Medewerkers moeten weten wat AI kan, en wat niet.'],c:[B.c,'Nieuwe werkwijzen slagen alleen als het team meedoet.'],g:[B.g,'Afspraken beschermen klantgegevens en de kwaliteit van je werk.'],e:[B.e,'Je hoeft het niet alleen te doen: bestaande software en partners helpen.'],u:['Urgentie','Hoe snel beweegt jullie markt? Dit telt niet mee in de readinessscore.']};
+const HINT='Kies het hoogste niveau dat helemaal klopt. Twijfel je tussen twee? Kies het laagste.';
+const Q=[
+{id:'t',b:'ctx',q:'Wat voor kantoor zijn jullie?',o:['Accountancy of administratie','Juridisch of notarieel','Marketing, communicatie of reclame','Advies of consultancy','IT-dienstverlening','Anders, binnen de zakelijke dienstverlening'],nk:0},
+{id:'g',b:'ctx',q:'Hoeveel mensen werken er?',o:['1 tot 9','10 tot 49','50 tot 249'],nk:0},
+{id:'f',b:'f',q:'Hoe gebruikt jullie organisatie generatieve AI (zoals ChatGPT, Copilot of Claude) op dit moment?',o:['Nog niet','Enkele medewerkers, op eigen initiatief','We testen bewust een paar toepassingen','AI is een vast onderdeel van onze werkprocessen'],nk:0},
+{id:'q1',b:'s',q:'Welke rol speelt AI in de plannen van jullie kantoor?',o:['Het is geen onderwerp','Het komt soms ter sprake','Er zijn concrete doelen voor één of meer werkprocessen','AI is opgenomen in ons bedrijfsplan']},
+{id:'q2',b:'s',q:'Hoe staat de directie tegenover AI?',o:['Er nog niet mee bezig, of sceptisch','Positief, maar afwachtend','Stimuleert het gebruik actief','Gebruikt het zelf structureel']},
+{id:'q3',b:'d',q:'Waar staan jullie documenten en klantinformatie?',o:['Verspreid over mail, losse mappen en lokale schijven','Grotendeels digitaal, maar lastig terug te vinden','Centraal in één cloudomgeving (bijv. SharePoint of Google Drive)','Centraal, met vaste afspraken over structuur en naamgeving']},
+{id:'q4',b:'d',q:'In hoeverre zijn jullie werkprocessen vastgelegd?',o:['Ze zitten vooral in de hoofden van mensen','Enkele processen zijn beschreven','De kernprocessen zijn beschreven','De kernprocessen zijn beschreven én worden regelmatig verbeterd']},
+{id:'q5',b:'k',q:'Hoeveel weten medewerkers van generatieve AI?',o:['Weinigen weten wat het kan','Een paar collega’s weten er veel van','De meesten gebruiken het op basisniveau','Iedereen heeft een training gehad']},
+{id:'q6',b:'k',q:'Hoe leren medewerkers nieuwe digitale vaardigheden?',o:['Dat gebeurt eigenlijk niet','Iedereen zoekt het zelf uit','Af en toe via een training of webinar','Er is vaste tijd voor ontwikkeling']},
+{id:'q7',b:'c',q:'Hoe reageert het team op nieuwe werkwijzen?',o:['Met weerstand','Afwachtend: eerst zien, dan geloven','Open: we proberen het graag','Experimenteren is normaal, fouten maken mag']},
+{id:'q8',b:'c',q:'Hoe delen collega’s hun ervaringen met AI?',o:['Niet','Informeel, bij de koffie','Af en toe in een overleg','Op vaste momenten, bijvoorbeeld met gedeelde voorbeelden']},
+{id:'q9',b:'g',q:'Welke afspraken zijn er over het gebruik van AI?',o:['Geen','Alleen mondelinge afspraken','Een schriftelijke richtlijn','Een richtlijn die regelmatig wordt bijgewerkt']},
+{id:'q10',b:'g',q:'Hoe gaan jullie om met klantgegevens in AI-tools?',o:['Daar is nog niet over nagedacht','Ieder bepaalt dat zelf','Vaste regel: geen klantgegevens in gratis tools','We werken alleen met zakelijke AI-licenties']},
+{id:'q11',b:'e',q:'Hoe halen jullie kennis of hulp over AI van buiten?',o:['Niet','Af en toe vragen we iets na','Een IT-partner of branchevereniging adviseert ons','We werken samen met een partner aan AI']},
+{id:'q12',b:'e',q:'Gebruiken jullie de AI-functies in software die je al hebt (zoals Office-, boekhoud- of CRM-software)?',o:['We weten niet of die er zijn','We weten het, maar gebruiken ze niet','We gebruiken enkele functies','We gebruiken ze bewust en bekijken wat het oplevert']},
+{id:'u1',b:'u',q:'Hoeveel gebruiken concurrenten AI, voor zover je weet?',o:['Weinig','De eersten beginnen ermee','Een flink deel gebruikt het','De meesten werken er al mee']},
+{id:'u2',b:'u',q:'Merken jullie dat klanten iets anders verwachten door AI?',o:['Geen verandering','Ze vragen er af en toe naar','Ze verwachten sneller of goedkoper werk','Er is merkbare druk op tarieven']}
+];
+const ADV={
+s:['Kies één werkproces waar AI direct tijd bespaart','Maak het klein en meetbaar: hoeveel tijd kost het nu, en hoeveel met AI? Hieronder staat een voorbeeld voor jullie type kantoor.','Koppel AI aan je bedrijfsdoelen en wijs een eigenaar aan','Leg vast welke doelen AI moet dienen, geef één persoon de verantwoordelijkheid en reserveer een klein budget.'],
+d:['Zet documenten centraal in één cloudomgeving','AI-tools werken veel beter met informatie die op één plek staat. Begin met een vaste mappenstructuur voor klantdossiers.','Maak sjablonen en een vaste naamgeving','Gestandaardiseerde documenten maken AI-output betrouwbaarder en makkelijker te controleren.'],
+k:['Organiseer een basistraining voor iedereen','Een korte training over wat generatieve AI kan, en wat niet, legt de basis. Sinds de AI Act moeten organisaties die AI inzetten ook maatregelen nemen voor de AI-geletterdheid van medewerkers.','Benoem interne aanspreekpunten en maak leertijd vrij','Een of twee collega’s als vraagbaak en vaste leertijd zorgen dat kennis blijft groeien.'],
+c:['Start een kleine pilot met enthousiaste collega’s','Laat een paar mensen een maand lang één toepassing uitproberen en deel daarna de resultaten met het team.','Plan vaste momenten om ervaringen te delen','Een kwartier per maand om goede voorbeelden te delen, versnelt het leren voor iedereen.'],
+g:['Schrijf een AI-richtlijn van één A4','Spreek minimaal af: geen klantgegevens in gratis tools, output altijd controleren, en wie het aanspreekpunt is.','Stap over op zakelijke licenties en wijs een verantwoordelijke aan','Zakelijke versies geven meer controle over je data. Een vaste verantwoordelijke houdt de richtlijn actueel.'],
+e:['Zoek uit welke AI-functies je huidige software al heeft','Office-, boekhoud- en CRM-pakketten hebben vaak al AI-functies. Dat is de goedkoopste start.','Haal een partner erbij voor de volgende stap','Een IT-partner of branchevereniging kan meedenken over koppelingen en verdere automatisering.']
+};
+const SEC=[
+['het samenvatten van klantvragen en het opstellen van conceptteksten voor toelichtingen en adviesbrieven','Kijk ook welke AI-functies jullie boekhoud- of praktijksoftware al heeft.'],
+['het samenvatten van dossiers en het opstellen van eerste versies van standaardbrieven','Laat elke tekst altijd juridisch controleren, en zet geen vertrouwelijke dossiers in gratis tools.'],
+['eerste versies van teksten, concepten en contentplanningen','Houd de eindredactie en de merkstem altijd bij een mens.'],
+['het uitwerken van gespreksverslagen en het opzetten van rapportages','Gebruik AI voor de eerste opzet; de analyse en het advies blijven jullie vak.'],
+['het schrijven van documentatie en het samenvatten van supporttickets','Spreek af hoe AI-gegenereerde code of configuratie wordt gecontroleerd.'],
+['het opstellen van offertes, klantmails en verslagen','Begin met een taak die vaak terugkomt en veel tekst kost.']
+];
+const FASE=['Jullie staan aan het begin. Dat is geen achterstand, maar een kans om het meteen goed in te richten.','AI wordt al gebruikt, maar vooral op eigen initiatief. De volgende stap is van losse experimenten naar gezamenlijke afspraken.','Jullie testen bewust. Nu gaat het erom vast te leggen wat werkt en dat op te schalen.','AI is al onderdeel van het werk. De uitdaging is borgen, meten en blijven verbeteren.'];
+const PROF={
+VK:['Verkenner','Er is nog tijd. Bouw rustig een basis op met één kleine pilot.','IH','Inhaler','VB','Voorbereid'],
+IH:['Inhaler','De markt beweegt sneller dan jullie. Leg eerst de basis vast (richtlijn, training, één pilot) voordat je AI breed inzet.','VK','Verkenner','VS','Versneller'],
+VB:['Voorbereid','Jullie zijn klaar, maar er is weinig druk. Gebruik die voorsprong om je bij klanten te onderscheiden.','VS','Versneller','VK','Verkenner'],
+VS:['Versneller','Klaar en urgent. Schaal op, veranker AI in je processen en meet de opbrengst.','VB','Voorbereid','IH','Inhaler']
+};
+const ORDER=['ctx','f','s','d','k','c','g','e','u'];
+const $=id=>document.getElementById(id);
+let A={},i=0,fb={},S;
+const pct=v=>Math.round((v-1)/3*100);
+function mx(r,u){
+ const q=(x,y,w,h,f,t,tx,ty)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${f}"/><text x="${tx}" y="${ty}" text-anchor="middle" font-family="Outfit,Inter,sans-serif" font-weight="600" font-size="17" fill="#10223a">${t}</text>`;
+ let s=q(40,20,140,140,'#f4e1d3','Inhaler',110,95)+q(180,20,140,140,'#eccbb4','Versneller',250,95)+q(40,160,140,140,'#e8eff4','Verkenner',110,235)+q(180,160,140,140,'#cfdfea','Voorbereid',250,235);
+ s+=`<g font-family="Inter,sans-serif" font-size="13" fill="currentColor"><text x="180" y="328" text-anchor="middle">Readiness →</text><text transform="translate(20 160) rotate(-90)" text-anchor="middle">Urgentie →</text></g>`;
+ if(r!=null&&u!=null){const x=40+r/100*280,y=300-u/100*280;s+=`<circle cx="${x}" cy="${y}" r="13" fill="#10223a" stroke="#fff" stroke-width="4"/>`}
+ return s;
+}
+$('heroMx').innerHTML=mx(null,null);
+function show(){
+ const n=Q.length,x=Q[i],cur=ORDER.indexOf(x.b);
+ $('steps').innerHTML=ORDER.map((k,j)=>`<li class="${j<cur?'done':j===cur?'now':''}">${STEP[k][0]}</li>`).join('');
+ $('prog').style.width=(i/n*100)+'%';
+ $('blk').textContent=STEP[x.b][0];
+ $('cnt').textContent=`Vraag ${i+1} van ${n}`;
+ $('why').textContent=STEP[x.b][1];
+ $('qtext').textContent=x.q;
+ $('hint').textContent=x.nk===0?'':HINT;
+ const opts=x.o.map((t,k)=>`<button class="opt" data-v="${k+1}" aria-pressed="${A[x.id]===k+1}"><b>${k+1}</b><span>${t}</span></button>`);
+ if(x.nk!==0)opts.push(`<button class="opt nk" data-v="x" aria-pressed="${A[x.id]==='x'}"><span>Weet ik niet</span></button>`);
+ $('opts').innerHTML=opts.join('');
+ $('back').style.visibility=i?'visible':'hidden';
+ $('skip').hidden=A[x.id]==null;
+ const f=$('opts').querySelector('[aria-pressed=true]')||$('opts').querySelector('.opt');f.focus({preventScroll:true});
+}
+function next(){if(i<Q.length-1){i++;show()}else result()}
+$('opts').addEventListener('click',e=>{const b=e.target.closest('.opt');if(!b)return;const v=b.dataset.v;A[Q[i].id]=v==='x'?'x':+v;for(const o of $('opts').children)o.setAttribute('aria-pressed',o===b);setTimeout(next,220)});
+$('back').addEventListener('click',()=>{if(i>0){i--;show()}});
+$('skip').addEventListener('click',next);
+$('start').addEventListener('click',()=>{$('intro').hidden=true;$('quiz').hidden=false;i=0;show();scrollTo(0,0)});
+function avg(ids){const v=ids.map(k=>A[k]).filter(z=>typeof z==='number');return v.length*2>=ids.length&&v.length?pct(v.reduce((a,b)=>a+b,0)/v.length):null}
+function score(){
+ const bs={};for(const k in B)bs[k]=avg(Q.filter(x=>x.b===k).map(x=>x.id));
+ const got=Object.values(bs).filter(v=>v!=null);
+ const R=got.length>=4?Math.round(got.reduce((a,b)=>a+b,0)/got.length):null;
+ const ua=['u1','u2'].map(k=>A[k]).filter(z=>typeof z==='number');
+ const U=ua.length?pct(ua.reduce((a,b)=>a+b,0)/ua.length):null;
+ return {bs,R,U};
+}
+function pick(bs,f){
+ let low=Object.keys(B).filter(k=>bs[k]!=null).sort((a,b)=>bs[a]-bs[b]).slice(0,3);
+ if(f===2&&bs.g!=null&&bs.g<50){low=['g',...low.filter(k=>k!=='g')].slice(0,3)}
+ return low.map(k=>{let o=bs[k]<50?0:2;if(f===1)o=0;if(f===4&&bs[k]>=40)o=2;return [k,o]});
+}
+function result(){
+ S=score();const {bs,R,U}=S,f=A.f||1,t=(A.t||6)-1;
+ $('quiz').hidden=true;$('result').hidden=false;scrollTo(0,0);
+ let key=null,p=null,near='';
+ if(R!=null&&U!=null){key=R>=50?(U>=50?'VS':'VB'):(U>=50?'IH':'VK');p=PROF[key];
+  if(Math.abs(R-50)<=7)near+=` Je zit dicht bij de grens met “${p[3]}”.`;
+  if(Math.abs(U-50)<=7)near+=` Je zit dicht bij de grens met “${p[5]}”.`;}
+ $('rprof').textContent=p?'Profiel: '+p[0]:'Onvoldoende informatie voor een profiel';
+ $('rlead').textContent=FASE[f-1]+' '+(p?p[1]+near:'Er zijn te veel vragen met “weet ik niet” beantwoord om een betrouwbare positie te bepalen.');
+ $('kR').textContent=R==null?'–':R;$('kU').textContent=U==null?'–':U;
+ $('resMx').innerHTML=mx(R,U);
+ $('rows').innerHTML=Object.keys(B).map(k=>{const v=bs[k];return `<div class="row${v!=null&&v<50?' low':''}"><span>${B[k]}</span><div class="track"><i style="width:${v==null?0:Math.max(v,3)}%"></i></div><em>${v==null?'n.v.t.':v}</em></div>`}).join('');
+ const sx=SEC[t];
+ $('startbox').innerHTML=`<strong>${f>=3?'Een volgende toepassing om op te schalen':'Een eerste toepassing voor jullie kantoor'}</strong>Kantoren zoals dat van jullie ${f>=3?'halen vaak veel winst uit':'beginnen vaak met'} ${sx[0]}. ${sx[1]}`;
+ $('adv').innerHTML=pick(bs,f).map(([k,o])=>{const a=ADV[k];return `<li><strong>${a[o]}</strong>${a[o+1]} <span style="color:var(--mut)">(${B[k]}, score ${bs[k]})</span></li>`}).join('');
+ code();
+}
+const FORM='https://docs.google.com/forms/d/e/1FAIpQLSdi3_aCnuMQ__fx-Y5x2H5M4LDjFBP4DQ5MXZq6jSLgKdyTfg/viewform?usp=pp_url&entry.2060056374=';
+function gate(){const ok=$('consent').checked;$('copy').disabled=!ok;$('send').setAttribute('aria-disabled',!ok);if(FORM){$('send').hidden=false;$('send').href=FORM+encodeURIComponent($('code').value)}}
+function code(){
+ const lab=v=>v==null?'-':v==='x'?'?':v;
+ const q=Q.filter(x=>/^q/.test(x.id)).map(x=>lab(A[x.id])).join(' ');
+ const t=Q[0].o[(A.t||6)-1],g=Q[1].o[(A.g||1)-1];
+ const prof=$('rprof').textContent.replace('Profiel: ','');
+ const txt=$('f3').value.replace(/\s+/g,' ').trim();
+ $('code').value=`AI-Klaar Scan v2 | kantoor: ${t} | grootte: ${g} | fase: ${A.f||'-'} | antwoorden q1-q12: ${q} | urgentie u1-u2: ${lab(A.u1)} ${lab(A.u2)} | readiness: ${S.R??'-'} | urgentie: ${S.U??'-'} | profiel: ${prof} | herkenbaar: ${fb.f1||'-'} | oppakken: ${fb.f2||'-'}/5 | opmerking: ${txt||'-'}`;
+ gate();
+}
+$('consent').addEventListener('change',gate);
+for(const g of document.querySelectorAll('[data-fb]'))g.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;fb[g.dataset.fb]=b.textContent;for(const o of g.children)o.setAttribute('aria-pressed',o===b);code()});
+$('f3').addEventListener('input',code);
+$('copy').addEventListener('click',async()=>{code();try{await navigator.clipboard.writeText($('code').value);$('copied').textContent='Gekopieerd'}catch(e){$('code').select();$('copied').textContent='Selecteer en kopieer de code handmatig'}});
+$('again').addEventListener('click',()=>{A={};fb={};$('f3').value='';$('consent').checked=false;for(const b of document.querySelectorAll('.chips button'))b.removeAttribute('aria-pressed');$('result').hidden=true;$('intro').hidden=false;$('copied').textContent='';scrollTo(0,0)});
+}
+</script>
+</body></html>

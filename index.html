@@ -21,35 +21,35 @@ button,textarea{font:inherit;color:inherit}button{cursor:pointer}
 
 <style>
 .hero{background:var(--band);color:var(--bink)}
-.hero .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:40px;align-items:center;padding-block:56px}
-.hero h1{font-size:clamp(36px,6vw,52px)}
-.hero .sub{font-size:18px;max-width:34em;margin:14px 0 20px}
-.facts{display:flex;flex-wrap:wrap;gap:8px 18px;margin:0 0 24px;padding:0;list-style:none;font-weight:500}
-.note{font-size:14px;margin-top:16px;max-width:36em;opacity:.9}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:48px;align-items:center;padding-block:72px 64px}
+.hero h1{font-size:clamp(40px,6.5vw,56px)}
+.hero .sub{font-size:20px;line-height:1.4;max-width:22em;margin:16px 0 22px}
+.facts{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 28px;padding:0;list-style:none;font-size:14px;font-weight:500}
+.facts li{border:1px solid rgb(255 255 255/.28);border-radius:999px;padding:5px 12px}
+.note{font-size:14px;margin-top:14px;opacity:.75}
 .mx{width:100%;max-width:420px;justify-self:center}
 @media(max-width:760px){.hero .wrap{grid-template-columns:1fr;padding-block:36px;gap:24px}.mx{max-width:300px}}
 </style>
 <header class="hero" id="intro"><div class="wrap">
  <div>
   <h1>AI-Klaar Scan</h1>
-  <p class="sub">Voor de zakelijke dienstverlening. Ontdek hoe klaar jouw kantoor is voor generatieve AI, hoe urgent het is, en welke stappen nu het meest opleveren.</p>
-  <ul class="facts"><li>17 vragen + 3 korte feedbackvragen</li><li>Ongeveer 6 minuten</li><li>Anoniem</li></ul>
+  <p class="sub">Hoe klaar is jouw kantoor voor AI? Ontvang in 6 minuten je profiel en drie concrete stappen.</p>
+  <ul class="facts"><li>6 minuten</li><li>Anoniem</li><li>Zakelijke dienstverlening</li></ul>
   <button class="btn" id="start">Start de scan</button>
-  <p class="note">Bedoeld voor eigenaar of directie. Er wordt geen naam of bedrijfsnaam gevraagd. Je antwoorden blijven in je browser, tenzij je ze aan het eind zelf deelt.</p>
+  <p class="note">Voor eigenaar of directie</p>
  </div>
  <svg class="mx" id="heroMx" viewBox="0 0 340 340" role="img" aria-label="Matrix van readiness tegenover urgentie met vier profielen"></svg>
 </div>
 <div class="about"><div class="wrap">
- <div><strong>Wie maakte dit?</strong>Tamer Yilmaz, masterstudent strategie en consultancy, sinds 2024 werkstudent in data en AI (data-analyse, Power BI). <a href="https://www.linkedin.com/in/tamer-yilmaz-4171642b7" target="_blank" rel="noopener">Bekijk LinkedIn</a></div>
- <div><strong>Waarop is het gebaseerd?</strong>Op wetenschappelijk onderzoek naar AI-readiness en AI-adoptie in het mkb, vertaald naar concrete niveaus.</div>
- <div><strong>Wat krijg je?</strong>Je profiel, een score per onderdeel, drie adviezen en een eerste toepassing voor jouw type kantoor.</div>
+ <span>Ontwikkeld door <strong>Tamer Yilmaz</strong></span><span>Gebaseerd op wetenschappelijk onderzoek naar AI in het mkb</span><a href="https://www.linkedin.com/in/tamer-yilmaz-4171642b7" target="_blank" rel="noopener">LinkedIn &rarr;</a>
 </div></div></header>
 <style>
-.about{background:light-dark(#1b394f,#0f2234);color:var(--bink);font-size:15px}
-.about .wrap{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;padding-block:22px}
-.about strong{display:block;font-family:Outfit,Inter,sans-serif;font-size:16px;margin-bottom:4px}
-.about a{color:#ffd2b8;font-weight:500}
-@media(max-width:760px){.about .wrap{grid-template-columns:1fr;gap:14px}}
+.about{background:light-dark(#1b394f,#0f2234);color:var(--bink);font-size:14px}
+.about .wrap{display:flex;flex-wrap:wrap;gap:6px 28px;align-items:center;padding-block:16px;opacity:.9}
+.about strong{font-weight:600}
+.about a{color:#ffd2b8;font-weight:500;text-decoration:none;margin-inline-start:auto}
+.about a:hover{text-decoration:underline}
+@media(max-width:760px){.about a{margin-inline-start:0}}
 </style>
 
 <style>
@@ -151,16 +151,18 @@ footer{border-top:1px solid var(--line);color:var(--mut);font-size:14px;padding-
     <label><span style="display:block;font-weight:600;margin-bottom:10px">Was er een vraag onduidelijk, of mis je iets? (optioneel, zonder namen)</span><textarea id="f3" maxlength="500"></textarea></label>
    </div></div>
   <div class="sec"><h3>Resultaat delen</h3>
-   <p style="max-width:40em">Deze code bevat alleen je antwoordniveaus en feedback, geen naam of bedrijfsnaam.</p>
-   <p class="small" style="margin-top:0">Waarom Google Formulieren? Deze pagina kan zelf geen gegevens versturen. De knop opent daarom een Google-formulier met de code alvast ingevuld. Je ziet precies wat er wordt verstuurd, en er gaat pas iets weg als je daar zelf op <em>Verzenden</em> klikt. Alleen de maker van de scan ziet de inzendingen. Liever niet via Google? Kopieer dan de code en stuur hem zelf.</p>
-   <label class="ok"><input type="checkbox" id="consent"> <span>Ik ga akkoord dat mijn anonieme antwoorden worden gebruikt om deze scan te verbeteren en voor een onderzoeksnotitie van de maker.</span></label>
-   <textarea id="code" readonly></textarea>
-   <div class="acts" style="margin-top:12px"><a class="btn" id="send" hidden target="_blank" rel="noopener" aria-disabled="true">Verstuur naar de maker</a><button class="btn" id="copy" disabled>Kopieer code</button><button class="ghost" id="again">Opnieuw beginnen</button><span id="copied" aria-live="polite"></span></div>
+   <label class="ok"><input type="checkbox" id="consent"> <span>Ik ga akkoord dat mijn anonieme antwoorden (geen naam of bedrijfsnaam) worden gebruikt om deze scan te verbeteren en voor een onderzoeksnotitie van de maker.</span></label>
+   <div class="acts"><button class="btn" id="send" disabled>Verstuur anoniem</button><button class="ghost" id="again">Opnieuw beginnen</button><span id="copied" aria-live="polite"></span></div>
+   <details class="small" style="margin-top:16px"><summary>Wat wordt er verstuurd?</summary>
+    <p>Alleen de code hieronder: je antwoordniveaus en feedback. Die komt binnen via een Google-formulier dat alleen de maker van de scan kan inzien. Liever zelf sturen? Kopieer de code.</p>
+    <textarea id="code" readonly></textarea>
+    <div class="acts" style="margin-top:10px"><button class="ghost" id="copy" disabled>Kopieer code</button></div>
+   </details>
   </div>
  </div>
 </section>
 
-<footer><div class="wrap">AI-Klaar Scan · ontwikkeld door Tamer Yilmaz. Persoonlijk portfolioproject, geen product van of namens een onderwijsinstelling. Resultaten zijn indicatief en geen professioneel advies. Gebaseerd op onderzoek naar AI-readiness en -adoptie in het mkb (o.a. het TOE-model en Jöhnk et al., 2021).</div></footer>
+<footer><div class="wrap">© 2026 Tamer Yilmaz · Persoonlijk portfolioproject, geen product van een onderwijsinstelling · Resultaten zijn indicatief, geen professioneel advies</div></footer>
 
 <script>
 {
@@ -274,8 +276,13 @@ function result(){
  $('adv').innerHTML=pick(bs,f).map(([k,o])=>{const a=ADV[k];return `<li><strong>${a[o]}</strong>${a[o+1]} <span style="color:var(--mut)">(${B[k]}, score ${bs[k]})</span></li>`}).join('');
  code();
 }
-const FORM='https://docs.google.com/forms/d/e/1FAIpQLSdi3_aCnuMQ__fx-Y5x2H5M4LDjFBP4DQ5MXZq6jSLgKdyTfg/viewform?usp=pp_url&entry.2060056374=';
-function gate(){const ok=$('consent').checked;$('copy').disabled=!ok;$('send').setAttribute('aria-disabled',!ok);if(FORM){$('send').hidden=false;$('send').href=FORM+encodeURIComponent($('code').value)}}
+const POST='https://docs.google.com/forms/d/e/1FAIpQLSdi3_aCnuMQ__fx-Y5x2H5M4LDjFBP4DQ5MXZq6jSLgKdyTfg/formResponse';
+let sent=false;
+function gate(){const ok=$('consent').checked;$('copy').disabled=!ok;$('send').disabled=!ok||sent}
+$('send').addEventListener('click',async()=>{code();$('send').disabled=true;$('copied').textContent='Versturen…';
+ try{const body=new URLSearchParams();body.append('entry.2060056374',$('code').value);
+  await fetch(POST,{method:'POST',mode:'no-cors',body});sent=true;$('send').textContent='Verstuurd';$('copied').textContent='Bedankt! Je resultaat is anoniem verstuurd.'}
+ catch(e){$('send').disabled=false;$('copied').textContent='Versturen lukte niet. Open “Wat wordt er verstuurd?” en kopieer de code.'}});
 function code(){
  const lab=v=>v==null?'-':v==='x'?'?':v;
  const q=Q.filter(x=>/^q/.test(x.id)).map(x=>lab(A[x.id])).join(' ');
@@ -289,7 +296,7 @@ $('consent').addEventListener('change',gate);
 for(const g of document.querySelectorAll('[data-fb]'))g.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;fb[g.dataset.fb]=b.textContent;for(const o of g.children)o.setAttribute('aria-pressed',o===b);code()});
 $('f3').addEventListener('input',code);
 $('copy').addEventListener('click',async()=>{code();try{await navigator.clipboard.writeText($('code').value);$('copied').textContent='Gekopieerd'}catch(e){$('code').select();$('copied').textContent='Selecteer en kopieer de code handmatig'}});
-$('again').addEventListener('click',()=>{A={};fb={};$('f3').value='';$('consent').checked=false;for(const b of document.querySelectorAll('.chips button'))b.removeAttribute('aria-pressed');$('result').hidden=true;$('intro').hidden=false;$('copied').textContent='';scrollTo(0,0)});
+$('again').addEventListener('click',()=>{A={};fb={};sent=false;$('send').textContent='Verstuur anoniem';$('f3').value='';$('consent').checked=false;for(const b of document.querySelectorAll('.chips button'))b.removeAttribute('aria-pressed');$('result').hidden=true;$('intro').hidden=false;$('copied').textContent='';scrollTo(0,0)});
 }
 </script>
 </body></html>

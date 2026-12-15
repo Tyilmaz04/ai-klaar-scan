@@ -2,7 +2,7 @@
 
 A short, research-based self-assessment that shows how ready a professional services firm (accountancy, legal, marketing, consultancy, IT services) is for generative AI, how urgent it is, and which three steps matter most.
 
-**Live scan:** see the GitHub Pages link of this repository (in Dutch).
+**Live scan:** https://tyilmaz04.github.io/ai-klaar-scan/ (in Dutch)
 
 ## What it does
 

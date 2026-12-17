@@ -31,7 +31,7 @@ The building blocks combine classic adoption frameworks with recent studies on (
 
 ## Status
 
-Version 2, December 2026. Pilot testing with owners of Dutch professional services firms and an expert review (content validity index) are in progress. A short research note with results and lessons learned follows.
+Version 2, December 2026. Personal portfolio project, built as a research-based prototype (not commissioned by a client). Next step: pilot testing with owners of Dutch professional services firms and an expert review (content validity index), followed by a short research note with results and lessons learned.
 
 ## Author
 
